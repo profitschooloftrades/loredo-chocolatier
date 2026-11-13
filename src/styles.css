@@ -175,6 +175,10 @@
   --c-accent: oklch(0.82 0.06 85); --c-soft: oklch(0.3 0.05 160);
 }
 
+[data-collection] {
+  --c-line: color-mix(in oklab, var(--c-fg) 18%, transparent);
+}
+
 /* ---------- Moroccan details, used sparingly ---------- */
 @utility zellige {
   background-color: currentColor;
