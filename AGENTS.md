@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Collection content lives in `src/lib/collections.ts`; each collection's colours live in `src/styles.css` under `[data-collection="<slug>"]` (`--s1..--s5` swatches + `--c-*` page theme). Why: one data source drives home cards and `/collections/$slug` pages, and colours stay in the design system.
+- Moroccan ornaments (zellige mask, arch frames, star) are utilities/components used sparingly. Why: the art direction forbids decorative overload.
