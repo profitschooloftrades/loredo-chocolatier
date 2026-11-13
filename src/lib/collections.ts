@@ -175,5 +175,8 @@ export function getCollection(slug: string) {
 export function getNeighbours(slug: string) {
   const i = collections.findIndex((c) => c.slug === slug);
   const n = collections.length;
-  return { prev: collections[(i - 1 + n) % n], next: collections[(i + 1) % n] };
+  return {
+    prev: collections[(i - 1 + n) % n] as Collection,
+    next: collections[(i + 1) % n] as Collection,
+  };
 }
