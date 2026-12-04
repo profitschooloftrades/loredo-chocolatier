@@ -59,6 +59,9 @@ export function SiteFooter() {
               {c.short}
             </Link>
           ))}
+          <Link to="/collection-2027" className="transition-opacity hover:opacity-100">
+            Collection 2027
+          </Link>
         </nav>
         <p className="mt-14 text-center text-[0.65rem] tracking-[0.3em] uppercase opacity-50">
           LOREDO Chocolatier — Casablanca · Fès
