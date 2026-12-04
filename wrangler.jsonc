@@ -1,0 +1,7 @@
+// Merged by Nitro into the generated .output/server/wrangler.json at build time.
+// "name" must match the Worker in Cloudflare; "previews" lets Workers Builds run
+// `wrangler preview` on pull request branches.
+{
+  "name": "loredo2",
+  "previews": {}
+}

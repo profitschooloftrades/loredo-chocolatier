@@ -1,17 +1,16 @@
 import { Link } from "@tanstack/react-router";
-import { ZelligeStar } from "./ZelligeStar";
 
-export function Logo() {
+/** The official LOREDO logo (white and gold). It always sits on dark brown. */
+export function Logo({ className = "h-20 w-auto" }: { className?: string }) {
   return (
-    <Link to="/" className="group flex flex-col items-center leading-none" aria-label="LOREDO Chocolatier — accueil">
-      <span className="flex items-center gap-2 font-serif text-2xl font-medium tracking-[0.34em]">
-        LOREDO
-      </span>
-      <span className="mt-1 flex items-center gap-2 text-[0.55rem] tracking-[0.5em] uppercase opacity-80">
-        <ZelligeStar className="h-2 w-2" />
-        Chocolatier
-        <ZelligeStar className="h-2 w-2" />
-      </span>
+    <Link to="/" className="block" aria-label="LOREDO Chocolatier — accueil">
+      <img
+        src="/img/logo-loredo.png"
+        alt="LOREDO Chocolatier"
+        width={504}
+        height={414}
+        className={className}
+      />
     </Link>
   );
 }
