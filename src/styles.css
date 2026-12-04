@@ -120,59 +120,94 @@
 }
 
 /* ---------- Collection palettes (5 swatches each + page theme) ---------- */
-[data-collection="noir"] {
-  --s1: oklch(0.16 0.01 40); --s2: oklch(0.32 0.05 45); --s3: oklch(0.42 0.13 25);
-  --s4: oklch(0.6 0.11 50); --s5: oklch(0.82 0.06 85);
-  --c-bg: oklch(0.16 0.01 40); --c-fg: oklch(0.93 0.02 80);
-  --c-accent: oklch(0.66 0.1 52); --c-soft: oklch(0.21 0.02 40);
+[data-collection="chocolats"] {
+  --s1: oklch(0.16 0.01 40);
+  --s2: oklch(0.32 0.05 45);
+  --s3: oklch(0.42 0.13 25);
+  --s4: oklch(0.6 0.11 50);
+  --s5: oklch(0.82 0.06 85);
+  --c-bg: oklch(0.16 0.01 40);
+  --c-fg: oklch(0.93 0.02 80);
+  --c-accent: oklch(0.66 0.1 52);
+  --c-soft: oklch(0.21 0.02 40);
 }
-[data-collection="lait"] {
-  --s1: oklch(0.62 0.11 60); --s2: oklch(0.86 0.04 75); --s3: oklch(0.74 0.12 75);
-  --s4: oklch(0.58 0.11 40); --s5: oklch(0.95 0.025 85);
-  --c-bg: oklch(0.93 0.03 78); --c-fg: oklch(0.3 0.05 45);
-  --c-accent: oklch(0.55 0.11 40); --c-soft: oklch(0.88 0.04 75);
+[data-collection="packs"] {
+  --s1: oklch(0.62 0.11 60);
+  --s2: oklch(0.86 0.04 75);
+  --s3: oklch(0.74 0.12 75);
+  --s4: oklch(0.58 0.11 40);
+  --s5: oklch(0.95 0.025 85);
+  --c-bg: oklch(0.93 0.03 78);
+  --c-fg: oklch(0.3 0.05 45);
+  --c-accent: oklch(0.55 0.11 40);
+  --c-soft: oklch(0.88 0.04 75);
 }
-[data-collection="blanc"] {
-  --s1: oklch(0.97 0.015 90); --s2: oklch(0.94 0.008 80); --s3: oklch(0.89 0.025 75);
-  --s4: oklch(0.86 0.04 15); --s5: oklch(0.84 0.05 85);
-  --c-bg: oklch(0.975 0.01 85); --c-fg: oklch(0.32 0.03 30);
-  --c-accent: oklch(0.62 0.07 15); --c-soft: oklch(0.94 0.018 30);
+[data-collection="tablettes"] {
+  --s1: oklch(0.88 0.035 75);
+  --s2: oklch(0.45 0.07 50);
+  --s3: oklch(0.7 0.12 70);
+  --s4: oklch(0.58 0.11 40);
+  --s5: oklch(0.95 0.025 85);
+  --c-bg: oklch(0.9 0.03 75);
+  --c-fg: oklch(0.3 0.05 45);
+  --c-accent: oklch(0.45 0.07 50);
+  --c-soft: oklch(0.85 0.04 72);
 }
-[data-collection="praline"] {
-  --s1: oklch(0.88 0.035 75); --s2: oklch(0.45 0.07 50); --s3: oklch(0.7 0.12 70);
-  --s4: oklch(0.58 0.11 40); --s5: oklch(0.95 0.025 85);
-  --c-bg: oklch(0.9 0.03 75); --c-fg: oklch(0.3 0.05 45);
-  --c-accent: oklch(0.45 0.07 50); --c-soft: oklch(0.85 0.04 72);
+[data-collection="galets"] {
+  --s1: oklch(0.78 0.09 125);
+  --s2: oklch(0.5 0.07 115);
+  --s3: oklch(0.7 0.04 140);
+  --s4: oklch(0.96 0.015 90);
+  --s5: oklch(0.7 0.1 85);
+  --c-bg: oklch(0.94 0.022 115);
+  --c-fg: oklch(0.3 0.04 120);
+  --c-accent: oklch(0.55 0.09 85);
+  --c-soft: oklch(0.88 0.035 125);
 }
-[data-collection="pistache"] {
-  --s1: oklch(0.78 0.09 125); --s2: oklch(0.5 0.07 115); --s3: oklch(0.7 0.04 140);
-  --s4: oklch(0.96 0.015 90); --s5: oklch(0.7 0.1 85);
-  --c-bg: oklch(0.94 0.022 115); --c-fg: oklch(0.3 0.04 120);
-  --c-accent: oklch(0.55 0.09 85); --c-soft: oklch(0.88 0.035 125);
-}
-[data-collection="fruits-rouges"] {
-  --s1: oklch(0.38 0.12 20); --s2: oklch(0.55 0.16 10); --s3: oklch(0.86 0.04 15);
-  --s4: oklch(0.3 0.09 15); --s5: oklch(0.96 0.015 90);
-  --c-bg: oklch(0.29 0.085 15); --c-fg: oklch(0.95 0.02 40);
-  --c-accent: oklch(0.86 0.04 15); --c-soft: oklch(0.34 0.1 17);
-}
-[data-collection="caramel"] {
-  --s1: oklch(0.68 0.14 65); --s2: oklch(0.72 0.12 72); --s3: oklch(0.78 0.12 80);
-  --s4: oklch(0.86 0.04 75); --s5: oklch(0.42 0.07 50);
-  --c-bg: oklch(0.87 0.05 74); --c-fg: oklch(0.3 0.05 50);
-  --c-accent: oklch(0.55 0.13 58); --c-soft: oklch(0.82 0.07 72);
+[data-collection="dragees"] {
+  --s1: oklch(0.68 0.14 65);
+  --s2: oklch(0.72 0.12 72);
+  --s3: oklch(0.78 0.12 80);
+  --s4: oklch(0.86 0.04 75);
+  --s5: oklch(0.42 0.07 50);
+  --c-bg: oklch(0.87 0.05 74);
+  --c-fg: oklch(0.3 0.05 50);
+  --c-accent: oklch(0.55 0.13 58);
+  --c-soft: oklch(0.82 0.07 72);
 }
 [data-collection="coffrets"] {
-  --s1: oklch(0.36 0.07 165); --s2: oklch(0.45 0.17 265); --s3: oklch(0.17 0.01 160);
-  --s4: oklch(0.96 0.015 90); --s5: oklch(0.82 0.06 85);
-  --c-bg: oklch(0.29 0.055 165); --c-fg: oklch(0.95 0.018 85);
-  --c-accent: oklch(0.82 0.06 85); --c-soft: oklch(0.33 0.06 165);
+  --s1: oklch(0.36 0.07 165);
+  --s2: oklch(0.45 0.17 265);
+  --s3: oklch(0.17 0.01 160);
+  --s4: oklch(0.96 0.015 90);
+  --s5: oklch(0.82 0.06 85);
+  --c-bg: oklch(0.29 0.055 165);
+  --c-fg: oklch(0.95 0.018 85);
+  --c-accent: oklch(0.82 0.06 85);
+  --c-soft: oklch(0.33 0.06 165);
 }
-[data-collection="fin-annee"] {
-  --s1: oklch(0.4 0.14 25); --s2: oklch(0.32 0.06 160); --s3: oklch(0.3 0.09 15);
-  --s4: oklch(0.82 0.06 85); --s5: oklch(0.96 0.015 90);
-  --c-bg: oklch(0.25 0.045 160); --c-fg: oklch(0.95 0.018 85);
-  --c-accent: oklch(0.82 0.06 85); --c-soft: oklch(0.3 0.05 160);
+[data-collection="catalogue"] {
+  --s1: oklch(0.24 0.03 45);
+  --s2: oklch(0.42 0.06 50);
+  --s3: oklch(0.62 0.1 60);
+  --s4: oklch(0.78 0.08 85);
+  --s5: oklch(0.95 0.018 85);
+  --c-bg: oklch(0.24 0.03 45);
+  --c-fg: oklch(0.95 0.018 85);
+  --c-accent: oklch(0.78 0.08 85);
+  --c-soft: oklch(0.3 0.035 45);
+}
+
+[data-collection="ballotin"] {
+  --s1: oklch(0.88 0.035 30);
+  --s2: oklch(0.3 0.06 265);
+  --s3: oklch(0.96 0.015 90);
+  --s4: oklch(0.78 0.08 85);
+  --s5: oklch(0.94 0.02 80);
+  --c-bg: oklch(0.94 0.025 40);
+  --c-fg: oklch(0.28 0.06 265);
+  --c-accent: oklch(0.4 0.08 265);
+  --c-soft: oklch(0.9 0.035 35);
 }
 
 [data-collection] {
@@ -219,17 +254,35 @@
   background-image: var(--gradient-hero);
 }
 
+/* Dotted leader between a label and its value, as in the printed catalogue */
+@utility leader {
+  flex: 1 1 auto;
+  min-width: 1.5rem;
+  border-bottom: 1px dotted var(--c-line);
+  transform: translateY(-0.3em);
+}
+
 @utility bg-fade-up {
   background-image: var(--gradient-fade-up);
 }
 
 @keyframes rise {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 @keyframes fade {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @layer base {

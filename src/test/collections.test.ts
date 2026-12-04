@@ -6,18 +6,21 @@ import { routeTree } from "@/routeTree.gen";
 import { collections, getNeighbours } from "@/lib/collections";
 
 describe("LOREDO collections", () => {
-  it("has the nine collections from the art direction", () => {
+  it("has the seven collections of the catalogue", () => {
     expect(collections.map((c) => c.slug)).toEqual([
-      "noir",
-      "lait",
-      "blanc",
-      "praline",
-      "pistache",
-      "fruits-rouges",
-      "caramel",
+      "packs",
+      "tablettes",
       "coffrets",
-      "fin-annee",
+      "ballotin",
+      "chocolats",
+      "dragees",
+      "galets",
     ]);
+  });
+
+  it("numbers the 59 ballotin pieces once each", () => {
+    const numbers = collections.flatMap((c) => c.pieces ?? []).map((p) => p.number);
+    expect(numbers).toEqual(Array.from({ length: 59 }, (_, i) => i + 1));
   });
 
   it("gives every collection exactly five palette colours", () => {
@@ -25,12 +28,12 @@ describe("LOREDO collections", () => {
   });
 
   it("wraps navigation from the last collection back to the first", () => {
-    expect(getNeighbours("fin-annee").next.slug).toBe("noir");
-    expect(getNeighbours("noir").prev.slug).toBe("fin-annee");
+    expect(getNeighbours("galets").next.slug).toBe("packs");
+    expect(getNeighbours("packs").prev.slug).toBe("galets");
   });
 
   it("matches a collection page route", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
-    expect(router.matchRoutes("/collections/noir").at(-1)?.routeId).toBe("/collections/$slug");
+    expect(router.matchRoutes("/collections/packs").at(-1)?.routeId).toBe("/collections/$slug");
   });
 });

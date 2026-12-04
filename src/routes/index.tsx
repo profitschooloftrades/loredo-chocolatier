@@ -1,12 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import hero from "@/assets/hero.jpg";
-import packaging from "@/assets/packaging.jpg";
 import { Button } from "@/components/ui/button";
 import { SiteHeader } from "@/components/loredo/SiteHeader";
 import { SiteFooter } from "@/components/loredo/SiteFooter";
 import { Palette } from "@/components/loredo/Palette";
 import { Ornament, ZelligeStar } from "@/components/loredo/ZelligeStar";
 import { collections } from "@/lib/collections";
+import { contacts, ecrin } from "@/lib/catalogue-data";
+import { waLink } from "@/lib/whatsapp";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -15,13 +16,13 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Neuf collections de chocolats de luxe, entre héritage marocain et élégance contemporaine.",
+          "Packs, tablettes, coffrets et ballotins à composer parmi 59 pièces numérotées. Boutiques à Casablanca et Fès, commande sur WhatsApp.",
       },
       { property: "og:title", content: "LOREDO Chocolatier — Catalogue 2026" },
       {
         property: "og:description",
         content:
-          "Neuf collections de chocolats de luxe, entre héritage marocain et élégance contemporaine.",
+          "Packs, tablettes, coffrets et ballotins à composer parmi 59 pièces numérotées. Boutiques à Casablanca et Fès, commande sur WhatsApp.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -33,26 +34,19 @@ export const Route = createFileRoute("/")({
 const pillars = [
   {
     n: "I",
-    title: "Héritage marocain",
-    text: "Zellige, moucharabieh, tadelakt et laiton martelé — des savoir-faire évoqués avec retenue.",
+    title: "Deux boutiques",
+    text: "À Casablanca, quartier des Hôpitaux, et à Fès, rue Ait Skato.",
   },
   {
     n: "II",
-    title: "Luxe contemporain",
-    text: "Des lignes épurées, des espaces généreux et une typographie d'une grande maison.",
+    title: "59 pièces numérotées",
+    text: "Chocolats, dragées et galets à choisir un par un pour composer votre ballotin.",
   },
   {
     n: "III",
-    title: "Chocolat d'exception",
-    text: "Le chocolat reste toujours au centre : chaque pièce est le sujet, jamais le décor.",
+    title: "Commande sur WhatsApp",
+    text: "Envoyez la référence d'un pack ou les numéros de vos pièces : nous préparons votre commande.",
   },
-];
-
-const packagingPoints = [
-  { title: "Coffrets rigides", text: "Structures premium, fermeture aimantée, ruban satiné." },
-  { title: "Embossage doré", text: "Filets de champagne gold et marquage à chaud discret." },
-  { title: "Zellige revisité", text: "L'étoile à huit branches, gaufrée à sec, sans surcharge." },
-  { title: "Intérieurs ivoire", text: "Calages accordés à la couleur de chaque collection." },
 ];
 
 function Index() {
@@ -73,7 +67,9 @@ function Index() {
           <SiteHeader />
         </div>
         <div className="relative mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-end px-6 pb-24 md:px-10 md:pb-32">
-          <p className="eyebrow animate-rise text-muted-foreground">Catalogue — Collections 2026</p>
+          <p className="eyebrow animate-rise text-muted-foreground">
+            Chocolatier — Casablanca · Fès
+          </p>
           <h1 className="display mt-6 max-w-3xl animate-rise text-6xl [animation-delay:150ms] md:text-8xl lg:text-[7.5rem]">
             L'élégance du chocolat, <em className="font-light text-primary">inspirée du Maroc.</em>
           </h1>
@@ -84,9 +80,13 @@ function Index() {
               </Link>
             </Button>
             <Button asChild variant="luxe" size="luxe">
-              <Link to="/" hash="maison">
-                La Maison
-              </Link>
+              <a
+                href={waLink("Bonjour LOREDO, je souhaite passer une commande.")}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Commander sur WhatsApp
+              </a>
             </Button>
           </div>
         </div>
@@ -121,12 +121,12 @@ function Index() {
         <div className="mx-auto max-w-7xl px-6 md:px-10">
           <div className="flex flex-col items-start justify-between gap-6 border-b border-border pb-10 md:flex-row md:items-end">
             <div>
-              <p className="eyebrow text-muted-foreground">Neuf univers chromatiques</p>
+              <p className="eyebrow text-muted-foreground">Sept univers</p>
               <h2 className="display mt-4 text-5xl md:text-7xl">Les Collections</h2>
             </div>
             <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
-              Chaque collection possède sa propre palette, née de la rencontre entre les tons du
-              cacao et les couleurs du Maroc.
+              Packs prêts à offrir, tablettes, coffrets et valises, et trois familles de pièces pour
+              composer votre ballotin au poids.
             </p>
           </div>
 
@@ -152,7 +152,9 @@ function Index() {
                 <Palette names={c.palette} size="sm" className="mt-5" />
                 <div className="mt-5 flex items-baseline justify-between gap-4">
                   <h3 className="font-serif text-3xl font-normal text-foreground">{c.name}</h3>
-                  <span className="font-serif text-lg italic text-muted-foreground">{c.number}</span>
+                  <span className="font-serif text-lg italic text-muted-foreground">
+                    {c.number}
+                  </span>
                 </div>
                 <p className="mt-2 text-sm text-muted-foreground">{c.ambiance}</p>
               </Link>
@@ -161,61 +163,101 @@ function Index() {
         </div>
       </section>
 
-      {/* Packaging */}
-      <section id="packaging" className="scroll-mt-8 py-28 md:py-36">
-        <div className="mx-auto max-w-7xl px-6 md:px-10">
-          <div className="grid gap-10 md:grid-cols-[1fr_1.2fr] md:items-end">
-            <div>
-              <p className="eyebrow text-muted-foreground">L'Écrin</p>
-              <h2 className="display mt-4 text-5xl md:text-7xl">
-                Un packaging <em>marocain contemporain.</em>
-              </h2>
-            </div>
-            <p className="max-w-md text-sm leading-relaxed text-muted-foreground md:justify-self-end">
-              Des coffrets modernes et luxueux, sans aspect artisanal bas de gamme. Le logo LOREDO
-              reste parfaitement cohérent sur chaque écrin.
+      {/* L'Écrin */}
+      <section id="ecrin" className="scroll-mt-8 py-28 md:py-36">
+        <div className="mx-auto grid max-w-7xl gap-14 px-6 md:grid-cols-[1.3fr_1fr] md:items-center md:px-10">
+          <img
+            src={ecrin.img}
+            alt="Sac LOREDO crème, cordon marine et papier de soie bleu nuit"
+            loading="lazy"
+            width={1400}
+            height={874}
+            className="w-full object-cover"
+          />
+          <div>
+            <p className="eyebrow text-muted-foreground">L'Écrin LOREDO</p>
+            <h2 className="display mt-4 text-5xl md:text-6xl">{ecrin.accroche}</h2>
+            <p className="mt-6 max-w-md text-sm leading-relaxed text-muted-foreground">
+              {ecrin.texte}
             </p>
           </div>
         </div>
-        <div className="mx-auto mt-16 max-w-[110rem] px-0 md:px-10">
-          <img
-            src={packaging}
-            alt="Coffrets LOREDO ivoire, émeraude, sauge, grenat et noir sur une console en pierre"
-            loading="lazy"
-            width={1920}
-            height={1088}
-            className="aspect-[16/9] w-full object-cover md:aspect-[21/9]"
-          />
-        </div>
-        <div className="mx-auto mt-16 grid max-w-7xl gap-12 px-6 sm:grid-cols-2 md:px-10 lg:grid-cols-4">
-          {packagingPoints.map((p) => (
-            <div key={p.title} className="border-t border-border pt-6">
-              <ZelligeStar className="h-4 w-4 text-gold" />
-              <h3 className="mt-4 font-serif text-2xl font-normal">{p.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.text}</p>
+      </section>
+
+      {/* Catalogue */}
+      <section
+        id="catalogue"
+        data-collection="catalogue"
+        className="relative scroll-mt-8 overflow-hidden bg-c-bg text-c-fg"
+      >
+        <div className="zellige pointer-events-none absolute inset-0 text-c-accent opacity-[0.06]" />
+        <div className="relative mx-auto grid max-w-6xl gap-14 px-6 py-28 md:grid-cols-[1fr_auto] md:items-center md:px-10 md:py-36">
+          <div>
+            <Ornament className="text-c-accent" />
+            <p className="eyebrow mt-8 text-c-accent">Le catalogue</p>
+            <h2 className="display mt-6 text-5xl md:text-7xl">
+              À feuilleter, <em>page par page.</em>
+            </h2>
+            <p className="mt-6 max-w-md text-sm leading-relaxed opacity-80">
+              Tous nos packs, tablettes, coffrets et les 59 pièces du ballotin réunis en 23 pages.
+              Téléchargez-le ou partagez-le.
+            </p>
+            <div className="mt-10 flex flex-wrap gap-4">
+              <Button asChild variant="luxe" size="luxe">
+                <a href="/media/catalogue-loredo.pdf" download>
+                  Télécharger le PDF
+                </a>
+              </Button>
+              <Button asChild variant="luxe" size="luxe">
+                <a
+                  href={waLink("Bonjour LOREDO, je souhaite commander depuis votre catalogue.")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Commander sur WhatsApp
+                </a>
+              </Button>
             </div>
-          ))}
+          </div>
+          <video
+            src="/media/flipbook.mp4"
+            poster="/media/flipbook-poster.jpg"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            width={1080}
+            height={1920}
+            className="mx-auto aspect-[9/16] w-64 bg-c-soft md:w-80"
+          />
         </div>
       </section>
 
-      {/* Fin d'année */}
-      <section data-collection="fin-annee" className="relative overflow-hidden bg-c-bg text-c-fg">
-        <div className="zellige pointer-events-none absolute inset-0 text-c-accent opacity-[0.07]" />
-        <div className="relative mx-auto flex max-w-4xl flex-col items-center px-6 py-28 text-center md:py-36">
-          <Ornament className="text-c-accent" />
-          <p className="eyebrow mt-8 text-c-accent">Édition limitée</p>
-          <h2 className="display mt-6 text-5xl md:text-7xl">
-            Fin d'Année <em>2026</em>
-          </h2>
-          <p className="mt-6 max-w-lg text-sm leading-relaxed opacity-80">
-            Rouge profond, vert sapin et lueur des lanternes : une collection festive inspirée de
-            l'élégance des réceptions marocaines.
-          </p>
-          <Button asChild variant="luxe" size="luxe" className="mt-10">
-            <Link to="/collections/$slug" params={{ slug: "fin-annee" }}>
-              Découvrir l'édition
-            </Link>
-          </Button>
+      {/* Contact */}
+      <section id="contact" className="scroll-mt-8 bg-tadelakt py-28 md:py-36">
+        <div className="mx-auto max-w-5xl px-6 text-center md:px-10">
+          <ZelligeStar className="mx-auto h-4 w-4 text-gold" />
+          <p className="eyebrow mt-6 text-muted-foreground">Nos boutiques</p>
+          <h2 className="display mt-4 text-5xl md:text-6xl">Casablanca &amp; Fès</h2>
+        </div>
+        <div className="mx-auto mt-16 grid max-w-5xl gap-px bg-border md:grid-cols-2">
+          {contacts.map((c) => (
+            <div key={c.ville} className="bg-tadelakt px-8 py-10 text-center">
+              <h3 className="font-serif text-3xl font-normal">{c.ville}</h3>
+              <p className="mt-3 text-sm text-muted-foreground">{c.adresse}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{c.tel}</p>
+              <Button asChild variant="luxe-solid" size="luxe" className="mt-8">
+                <a
+                  href={waLink("Bonjour LOREDO, je souhaite passer une commande.", c.ville)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  WhatsApp {c.ville}
+                </a>
+              </Button>
+            </div>
+          ))}
         </div>
       </section>
 

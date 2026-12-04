@@ -1,12 +1,21 @@
-import noir from "@/assets/collection-noir.jpg";
-import lait from "@/assets/collection-lait.jpg";
-import blanc from "@/assets/collection-blanc.jpg";
-import praline from "@/assets/collection-praline.jpg";
-import pistache from "@/assets/collection-pistache.jpg";
-import fruitsRouges from "@/assets/collection-fruits-rouges.jpg";
-import caramel from "@/assets/collection-caramel.jpg";
-import coffrets from "@/assets/collection-coffrets.jpg";
-import finAnnee from "@/assets/collection-fin-annee.jpg";
+import { ballotins, coffrets, composer, packs } from "@/lib/catalogue-data";
+
+/** A product shown as a catalogue sheet: photo, contents, price. */
+export type Fiche = {
+  ref: string;
+  name: string;
+  subtitle: string;
+  price: number;
+  old?: number;
+  priceLabel: string;
+  image: string;
+  rows: { item: string; qty: string }[];
+  text: string[];
+  gallery?: { name: string; weight: string; image: string }[];
+};
+
+/** A numbered piece to choose for a ballotin. */
+export type Piece = { number: number; name: string; desc: string; tag: string; image: string };
 
 export type Collection = {
   slug: string;
@@ -18,153 +27,150 @@ export type Collection = {
   /** Exactly five colours, in the order of the art direction. Values live in styles.css as --s1..--s5. */
   palette: [string, string, string, string, string];
   image: string;
-  pieces: { name: string; note: string }[];
+  kind: "fiches" | "pieces" | "ballotin";
+  fiches?: Fiche[];
+  pieces?: Piece[];
+  /** Ballotin prices that apply to the pieces of this collection. */
+  prices?: { name: string; prices: Record<string, number> }[];
 };
+
+const toFiche = (p: (typeof packs)[number]): Fiche => ({
+  ref: p.ref,
+  name: p.name,
+  subtitle: p.subtitle,
+  price: p.price,
+  old: "old" in p ? (p.old as number) : undefined,
+  priceLabel: p.label,
+  image: p.img,
+  rows: p.contents.map((r) => ({ item: r.item, qty: r.qty })),
+  text: [...p.text],
+});
+
+const bySection = (...sections: string[]) =>
+  packs.filter((p) => sections.includes(p.section)).map(toFiche);
+
+const coffretFiches: Fiche[] = coffrets.map((c) => ({
+  ref: c.ref,
+  name: c.name,
+  subtitle: `${c.items.length} gourmandises dans un écrin en métal`,
+  price: c.price,
+  priceLabel: "Le coffret",
+  image: c.img,
+  rows: c.items.map((i) => ({ item: i.name, qty: i.weight })),
+  text: [],
+  gallery: c.items.map((i) => ({ name: i.name, weight: i.weight, image: i.img })),
+}));
+
+const pieces = (group: keyof typeof composer): Piece[] =>
+  composer[group].map((p) => ({
+    number: p.number,
+    name: p.name,
+    desc: p.desc,
+    tag: p.tag,
+    image: p.img,
+  }));
+
+const price = (...names: string[]) =>
+  ballotins
+    .filter((b) => names.includes(b.name))
+    .map((b) => ({ name: b.name, prices: { ...b.prices } as Record<string, number> }));
 
 export const collections: Collection[] = [
   {
-    slug: "noir",
+    slug: "packs",
     number: "01",
-    name: "Chocolat Noir",
-    short: "Noir",
-    ambiance: "Mystérieuse, intense et luxueuse.",
+    name: "Collection Packs",
+    short: "Packs",
+    ambiance: "Des attentions prêtes à offrir.",
     intro:
-      "Des grands crus travaillés comme une nuit à Fès : profondeur du cacao, éclat du cuivre, une note de rouge qui s'attarde.",
-    palette: ["Noir profond", "Brun cacao", "Rouge Fès", "Cuivre", "Champagne Gold"],
-    image: noir,
-    pieces: [
-      { name: "Nuit de Fès", note: "Ganache 72 %, cacao d'Équateur" },
-      { name: "Cuivre", note: "Praliné cacao et grué torréfié" },
-      { name: "Médina", note: "Ganache aux épices douces" },
-    ],
+      "Tablettes, coffrets et ballotins réunis en packs : huit compositions, du Pack Irrésistible à l'Offre du Jour.",
+    palette: ["Crème", "Beige sable", "Caramel", "Terracotta", "Cacao"],
+    image: "/img/collections/packs.webp",
+    kind: "fiches",
+    fiches: bySection("COLLECTION PACKS"),
   },
   {
-    slug: "lait",
+    slug: "tablettes",
     number: "02",
-    name: "Chocolat au Lait",
-    short: "Lait",
-    ambiance: "Chaleureuse, douce et gourmande.",
+    name: "Nos Tablettes",
+    short: "Tablettes",
+    ambiance: "Fines, grandes et généreuses.",
     intro:
-      "La douceur d'un après-midi de riad : lait onctueux, miel marocain et chaleur de la terre cuite.",
-    palette: ["Caramel", "Beige sable", "Miel marocain", "Terracotta", "Crème"],
-    image: lait,
-    pieces: [
-      { name: "Miel d'Atlas", note: "Ganache lait et miel de thym" },
-      { name: "Sable", note: "Lait 40 %, sablé breton" },
-      { name: "Terre", note: "Caramel au beurre, lait fondant" },
-    ],
-  },
-  {
-    slug: "blanc",
-    number: "03",
-    name: "Chocolat Blanc",
-    short: "Blanc",
-    ambiance: "Lumineuse, délicate et élégante.",
-    intro:
-      "Une collection de lumière : ivoire perlé, rose poudrée et la délicatesse d'un patio baigné de soleil.",
-    palette: ["Blanc ivoire", "Blanc perlé", "Beige nacré", "Rose poudré", "Champagne"],
-    image: blanc,
-    pieces: [
-      { name: "Perle", note: "Blanc vanille de Madagascar" },
-      { name: "Rose de Kelaâ", note: "Ganache blanche à l'eau de rose" },
-      { name: "Nacre", note: "Blanc, amande et fleur d'oranger" },
-    ],
-  },
-  {
-    slug: "praline",
-    number: "04",
-    name: "Praliné & Noisette",
-    short: "Praliné",
-    ambiance: "Naturelle, artisanale et généreuse.",
-    intro:
-      "Noisettes et amandes torréfiées lentement, broyées à l'ancienne pour un praliné au caractère franc.",
+      "Cinq tablettes fines aux saveurs nouvelles, de grandes tablettes gourmandes et la tablette kunefe pistache en noir, lait ou dulcey.",
     palette: ["Beige amande", "Brun noisette", "Caramel doré", "Terracotta", "Crème"],
-    image: praline,
-    pieces: [
-      { name: "Noisette du Rif", note: "Praliné 60 % fruits" },
-      { name: "Amandine", note: "Amande torréfiée et fleur de sel" },
-      { name: "Gianduja", note: "Noisette et chocolat lait" },
-    ],
-  },
-  {
-    slug: "pistache",
-    number: "05",
-    name: "Pistache",
-    short: "Pistache",
-    ambiance: "Fraîche, raffinée, inspirée des jardins marocains.",
-    intro:
-      "La fraîcheur des jardins Majorelle : pistache vive, olivier argenté et reflets de laiton.",
-    palette: ["Vert pistache", "Vert olive", "Vert sauge", "Ivoire", "Laiton doré"],
-    image: pistache,
-    pieces: [
-      { name: "Jardin", note: "Praliné pistache pure" },
-      { name: "Olivier", note: "Ganache pistache et huile d'olive" },
-      { name: "Laiton", note: "Pistache et fleur d'oranger" },
-    ],
-  },
-  {
-    slug: "fruits-rouges",
-    number: "06",
-    name: "Fruits Rouges",
-    short: "Fruits Rouges",
-    ambiance: "Fruitée, expressive et sophistiquée.",
-    intro:
-      "Grenade, framboise et cerise : des coques brillantes au cœur acidulé, comme un velours de Marrakech.",
-    palette: ["Rouge grenat", "Rouge framboise", "Rose poudré", "Burgundy", "Ivoire"],
-    image: fruitsRouges,
-    pieces: [
-      { name: "Grenade", note: "Pâte de fruit grenade, ganache noire" },
-      { name: "Framboise", note: "Coulis framboise, chocolat 64 %" },
-      { name: "Velours", note: "Cerise griotte et vanille" },
-    ],
-  },
-  {
-    slug: "caramel",
-    number: "07",
-    name: "Caramel",
-    short: "Caramel",
-    ambiance: "Gourmande et chaleureuse.",
-    intro:
-      "Un caramel coulant cuit à l'ambre, relevé de fleur de sel et de miel de montagne.",
-    palette: ["Ambre", "Caramel doré", "Miel", "Beige sable", "Brun toffee"],
-    image: caramel,
-    pieces: [
-      { name: "Ambre", note: "Caramel coulant fleur de sel" },
-      { name: "Toffee", note: "Caramel beurre salé, lait" },
-      { name: "Miel d'Or", note: "Caramel au miel d'euphorbe" },
-    ],
+    image: "/img/collections/tablettes.webp",
+    kind: "fiches",
+    fiches: bySection("NOS TABLETTES", "NOS GRANDES TABLETTES"),
   },
   {
     slug: "coffrets",
-    number: "08",
-    name: "Coffrets Premium",
+    number: "03",
+    name: "Coffrets & Valises",
     short: "Coffrets",
-    ambiance: "Luxe marocain contemporain.",
+    ambiance: "L'art d'offrir.",
     intro:
-      "Coffrets rigides vert émeraude, zellige embossé et filet doré : l'art d'offrir selon LOREDO.",
+      "Le coffret Galets, le Coffret Escale, la Valise Azure et la Valise Néo : des écrins garnis de chocolats, dragées et tablettes.",
     palette: ["Vert émeraude", "Bleu Majorelle", "Noir élégant", "Ivoire", "Champagne Gold"],
-    image: coffrets,
-    pieces: [
-      { name: "Riad — 16 pièces", note: "Sélection des collections signature" },
-      { name: "Majorelle — 24 pièces", note: "Grands crus et pralinés" },
-      { name: "Palais — 48 pièces", note: "Coffret de réception" },
-    ],
+    image: "/img/collections/coffrets.webp",
+    kind: "fiches",
+    fiches: [...bySection("NOS COFFRETS"), ...coffretFiches],
   },
   {
-    slug: "fin-annee",
-    number: "09",
-    name: "Fin d'Année 2026",
-    short: "Fin d'Année",
-    ambiance: "Festive, raffinée, inspirée des réceptions marocaines.",
+    slug: "ballotin",
+    number: "04",
+    name: "Composez votre ballotin",
+    short: "Ballotin",
+    ambiance: "Votre sélection, au poids.",
     intro:
-      "Une édition limitée pour les fêtes : rouge profond, vert sapin et lueur des lanternes de laiton.",
-    palette: ["Rouge profond", "Vert sapin", "Burgundy", "Champagne Gold", "Ivoire"],
-    image: finAnnee,
-    pieces: [
-      { name: "Lanterne", note: "Ganache épices de fête" },
-      { name: "Sapin", note: "Praliné pistache et pin" },
-      { name: "Réception", note: "Coffret édition limitée" },
-    ],
+      "Choisissez le poids, le ballotin, puis vos pièces parmi nos 59 chocolats, dragées et galets numérotés.",
+    palette: ["Rose poudré", "Bleu marine", "Ivoire", "Or", "Crème"],
+    image: "/img/collections/ballotin.webp",
+    kind: "ballotin",
+    prices: ballotins.map((b) => ({
+      name: b.name,
+      prices: { ...b.prices } as Record<string, number>,
+    })),
+  },
+  {
+    slug: "chocolats",
+    number: "05",
+    name: "Les Chocolats",
+    short: "Chocolats",
+    ambiance: "Vingt-sept bonbons de chocolat.",
+    intro:
+      "Ganaches, pralinés, rochers et caramels, enrobés de chocolat noir, lait, blanc ou Dulcey. Pièces n°1 à 27.",
+    palette: ["Noir profond", "Brun cacao", "Rouge Fès", "Cuivre", "Champagne Gold"],
+    image: "/img/collections/chocolats.webp",
+    kind: "pieces",
+    pieces: pieces("chocolats"),
+    prices: price("Ballotin chocolat"),
+  },
+  {
+    slug: "dragees",
+    number: "06",
+    name: "Pécan, réglisse & caramels",
+    short: "Dragées",
+    ambiance: "Fruits secs enrobés et gourmandises.",
+    intro: "Noix de pécan, macadamia, réglisse et caramels enrobés de chocolat. Pièces n°28 à 44.",
+    palette: ["Ambre", "Caramel doré", "Miel", "Beige sable", "Brun toffee"],
+    image: "/img/collections/dragees.webp",
+    kind: "pieces",
+    pieces: pieces("dragees"),
+    prices: price("Ballotin pécan, réglisse, macadamia, caramels"),
+  },
+  {
+    slug: "galets",
+    number: "07",
+    name: "Les Galets",
+    short: "Galets",
+    ambiance: "Amandes et noisettes enrobées.",
+    intro:
+      "Amandes et noisettes enrobées de chocolat, en couleurs et en saveurs. Pièces n°45 à 59.",
+    palette: ["Vert pistache", "Vert olive", "Vert sauge", "Ivoire", "Laiton doré"],
+    image: "/img/collections/galets.webp",
+    kind: "pieces",
+    pieces: pieces("galets"),
+    prices: price("Ballotin galets amandes", "Mélange de galets dégustation"),
   },
 ];
 
