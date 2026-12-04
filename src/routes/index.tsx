@@ -194,7 +194,7 @@ function Index() {
         <div className="relative mx-auto grid max-w-6xl gap-14 px-6 py-28 md:grid-cols-[1fr_auto] md:items-center md:px-10 md:py-36">
           <div>
             <Ornament className="text-c-accent" />
-            <p className="eyebrow mt-8 text-c-accent">Le catalogue</p>
+            <p className="eyebrow mt-8 text-c-accent">Nos catalogues</p>
             <h2 className="display mt-6 text-5xl md:text-7xl">
               À feuilleter, <em>page par page.</em>
             </h2>
@@ -216,6 +216,17 @@ function Index() {
                 >
                   Commander sur WhatsApp
                 </a>
+              </Button>
+            </div>
+            <div className="mt-14 border-t border-c-accent/30 pt-8">
+              <p className="eyebrow text-c-accent">Le deuxième catalogue</p>
+              <p className="mt-3 font-serif text-3xl">Collection 2027</p>
+              <p className="mt-2 max-w-md text-sm leading-relaxed opacity-80">
+                81 coffrets : L'Olivier de Marrakech, Nuance d'Or, Signature, Lazuli, Iconic et
+                plus, avec leurs prix.
+              </p>
+              <Button asChild variant="luxe" size="luxe" className="mt-6">
+                <Link to="/collection-2027">Voir la Collection 2027</Link>
               </Button>
             </div>
           </div>

@@ -22,6 +22,9 @@ export function SiteHeader() {
           <Link to="/" hash="catalogue" className={link}>
             Catalogue
           </Link>
+          <Link to="/collection-2027" className={link}>
+            Collection 2027
+          </Link>
           <Link to="/" hash="contact" className={link}>
             Contact
           </Link>

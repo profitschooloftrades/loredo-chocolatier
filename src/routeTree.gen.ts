@@ -10,11 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as Collection2027RouteImport } from './routes/collection-2027'
 import { Route as CollectionsSlugRouteImport } from './routes/collections.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Collection2027Route = Collection2027RouteImport.update({
+  id: '/collection-2027',
+  path: '/collection-2027',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CollectionsSlugRoute = CollectionsSlugRouteImport.update({
@@ -25,27 +31,31 @@ const CollectionsSlugRoute = CollectionsSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/collection-2027': typeof Collection2027Route
   '/collections/$slug': typeof CollectionsSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/collection-2027': typeof Collection2027Route
   '/collections/$slug': typeof CollectionsSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/collection-2027': typeof Collection2027Route
   '/collections/$slug': typeof CollectionsSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/collections/$slug'
+  fullPaths: '/' | '/collection-2027' | '/collections/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/collections/$slug'
-  id: '__root__' | '/' | '/collections/$slug'
+  to: '/' | '/collection-2027' | '/collections/$slug'
+  id: '__root__' | '/' | '/collection-2027' | '/collections/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  Collection2027Route: typeof Collection2027Route
   CollectionsSlugRoute: typeof CollectionsSlugRoute
 }
 
@@ -56,6 +66,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/collection-2027': {
+      id: '/collection-2027'
+      path: '/collection-2027'
+      fullPath: '/collection-2027'
+      preLoaderRoute: typeof Collection2027RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/collections/$slug': {
@@ -70,6 +87,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  Collection2027Route: Collection2027Route,
   CollectionsSlugRoute: CollectionsSlugRoute,
 }
 export const routeTree = rootRouteImport

@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 
 import { routeTree } from "@/routeTree.gen";
 import { collections, getNeighbours } from "@/lib/collections";
+import { collection2027 } from "@/lib/collection-2027";
 
 describe("LOREDO collections", () => {
   it("has the seven collections of the catalogue", () => {
@@ -35,5 +36,19 @@ describe("LOREDO collections", () => {
   it("matches a collection page route", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     expect(router.matchRoutes("/collections/packs").at(-1)?.routeId).toBe("/collections/$slug");
+  });
+
+  it("lists the 81 coffrets of the Collection 2027 with a price each", () => {
+    const items = collection2027.flatMap((g) => g.items);
+    expect(items).toHaveLength(81);
+    for (const p of items) {
+      expect(p.price).toBeGreaterThan(0);
+      expect(p.image).toMatch(/^\/img\/c2027\/.+\.webp$/);
+    }
+  });
+
+  it("matches the Collection 2027 page route", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes("/collection-2027").at(-1)?.routeId).toBe("/collection-2027");
   });
 });
