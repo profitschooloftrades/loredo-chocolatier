@@ -68,7 +68,7 @@ export function FicheSheet({ fiche: f, flip = false }: { fiche: Fiche; flip?: bo
                   src={g.image}
                   alt={g.name}
                   loading="lazy"
-                  className="aspect-square w-full bg-white object-contain"
+                  className="aspect-square w-full object-cover"
                 />
                 <p className="mt-2 text-[0.7rem] leading-tight opacity-80">{g.name}</p>
                 <p className="text-[0.7rem] font-medium">{g.weight}</p>
