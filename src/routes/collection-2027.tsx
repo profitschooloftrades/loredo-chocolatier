@@ -83,8 +83,8 @@ function Collection2027() {
                       src={p.image}
                       alt={`${p.name}${p.variant ? ` ${p.variant}` : ""}`}
                       loading="lazy"
-                      width={640}
-                      height={640}
+                      width={1000}
+                      height={1000}
                       className="aspect-square w-full object-cover"
                     />
                     <p className="eyebrow mt-4 text-muted-foreground">

@@ -7,14 +7,14 @@ export function PieceGrid({ pieces }: { pieces: Piece[] }) {
     <ul className="grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 lg:grid-cols-4">
       {pieces.map((p) => (
         <li key={p.number} className="flex flex-col">
-          <div className="relative overflow-hidden bg-white">
+          <div className="relative overflow-hidden bg-c-soft">
             <img
               src={p.image}
               alt={p.name}
               loading="lazy"
-              width={320}
-              height={320}
-              className="aspect-square w-full object-contain p-3"
+              width={720}
+              height={720}
+              className="aspect-square w-full object-cover"
             />
             <span className="absolute left-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-c-fg font-serif text-sm text-c-bg">
               {p.number}
